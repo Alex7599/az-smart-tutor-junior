@@ -122,7 +122,7 @@ const firebaseConfig = {
   measurementId: "G-2W5Y82YR0K"
 };
 // ====== CONFIGURE THESE TWO AFTER DEPLOYING THE WORKER ======
-const API = '';   // your Cloudflare Worker URL
+const API = 'https://az-smart-tutor.pages.dev';   // Junior uses the main site's API (same backend, no extra variables)
 const VAPID_KEY = '';  // Firebase console > Project settings > Cloud Messaging > Web Push certificates (optional; enables reminders when app is closed)
 // ============================================================
 
@@ -256,6 +256,7 @@ function buildDrawer() {
 }
 const routes = {};
 function route() {
+  if (S.profile && S.profile.stream !== 'GEN') { view(`<div class="card" style="max-width:520px;margin:20px auto"><h3>🎒 This is the Junior site (Grade 9 &amp; 10)</h3><p class="muted">Your account is currently a Grade ${S.profile.grade} account (${streamName(S.profile.stream)}). To study here, switch it to Junior. Grade 11/12 students should use <a href="https://az-smart-tutor.pages.dev">az-smart-tutor.pages.dev</a> instead.</p><div class="row"><button class="btn" id="j9">Switch to Grade 9</button><button class="btn" id="j10">Switch to Grade 10</button></div></div>`); const sw = async (g) => { try { await saveProfile({ grade: g, stream: 'GEN' }); location.reload(); } catch (e) { toast(errMsg(e), 'err'); } }; $('#j9').onclick = () => sw(9); $('#j10').onclick = () => sw(10); return; }
   S.timers.forEach(clearInterval); S.timers = []; S.cleanup && S.cleanup(); S.cleanup = null;
   const h = location.hash.replace(/^#\/?/, '') || 'home';
   const [pathPart, qs] = h.split('?'); const parts = pathPart.split('/'); const name = parts[0];
