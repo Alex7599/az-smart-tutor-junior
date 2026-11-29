@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d4ed8">
+<title>AZ SMART TUTOR Junior — Student</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--text:#0f172a;--muted:#64748b;--brand:#1d4ed8;--brand2:#0ea5e9;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;--line:#e2e8f0;--r:14px;--hdr:56px;--nav:60px}
+[data-theme=dark]{--bg:#0b1220;--card:#111a2e;--text:#e5ecf6;--muted:#93a4bd;--brand:#60a5fa;--brand2:#38bdf8;--line:#1f2b45}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,'Noto Sans Ethiopic',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-tap-highlight-color:transparent}
+a{color:var(--brand);text-decoration:none}
+button{font-family:inherit}
+#hdr{position:fixed;top:0;left:0;right:0;height:var(--hdr);background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 12px;z-index:30}
+#hdr .logo{font-weight:800}#hdr .logo span{color:var(--brand)}
+.ib{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:10px;width:38px;height:38px;font-size:1.05rem;cursor:pointer}
+.sp{flex:1}
+#drawer{position:fixed;top:var(--hdr);bottom:0;left:0;width:260px;background:var(--card);border-right:1px solid var(--line);padding:10px;overflow:auto;z-index:25;transform:translateX(-100%);transition:transform .18s}
+#drawer.open{transform:none}
+#drawer a{display:block;padding:11px 12px;border-radius:10px;color:var(--text);font-weight:500}
+#drawer a.on,#drawer a:hover{background:var(--bg);color:var(--brand)}
+#shade{position:fixed;inset:var(--hdr) 0 0 0;background:rgba(0,0,0,.35);z-index:24;display:none}#shade.on{display:block}
+#view{padding:calc(var(--hdr) + 14px) 14px calc(var(--nav) + 20px);max-width:1200px;margin:0 auto}
+#view.wide{max-width:none;padding-left:0;padding-right:0;padding-top:var(--hdr);padding-bottom:var(--nav)}
+#bnav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);background:var(--card);border-top:1px solid var(--line);display:flex;z-index:20}
+#bnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;color:var(--muted);gap:1px}
+#bnav a b{font-size:1.2rem;font-weight:400}#bnav a.on{color:var(--brand);font-weight:700}
+@media(min-width:1000px){#drawer{transform:none}#shade{display:none!important}#view{margin-left:260px;max-width:none;padding-left:26px;padding-right:26px}#view.wide{margin-left:260px}#bnav{display:none}#view{padding-bottom:30px}#view.wide{padding-bottom:0}#menuBtn{display:none}}
+h2{margin:.2em 0 .6em;font-size:1.45rem}h3{margin:.2em 0 .5em;font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.btn{border:0;border-radius:11px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:600;font-size:.92rem;cursor:pointer}
+.btn.sec{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.bad{background:var(--bad)}.btn.sm{padding:6px 10px;font-size:.8rem;border-radius:9px}
+.btn:disabled{opacity:.55;cursor:wait}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:.75rem;color:var(--muted);margin:2px 4px 2px 0}
+.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}.chip.warn{color:var(--warn)}
+.muted{color:var(--muted)}.small{font-size:.84rem}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:0 0 auto}.row>.f{flex:1 1 140px}
+.bar{height:9px;border-radius:9px;background:var(--bg);overflow:hidden;border:1px solid var(--line)}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.bar.g>i{background:var(--ok)}.bar.r>i{background:var(--bad)}.bar.y>i{background:var(--warn)}
+.stat{text-align:center}.stat b{display:block;font-size:1.6rem}
+#toasts{position:fixed;top:calc(var(--hdr) + 8px);left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;width:min(92vw,420px)}
+.toast{padding:10px 14px;border-radius:11px;background:#0f172a;color:#fff;font-size:.88rem;box-shadow:0 4px 18px rgba(0,0,0,.25)}.toast.err{background:#991b1b}.toast.ok{background:#166534}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:var(--card);border-radius:16px;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.empty{text-align:center;color:var(--muted);padding:26px 10px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+/* classroom */
+.class{--r1:50fr;--r2:50fr;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,var(--r1)) minmax(0,var(--r2));height:calc(100vh - var(--hdr) - var(--nav));height:calc(100dvh - var(--hdr) - var(--nav));overflow:hidden}
+.class[data-split="1"]{--r1:66fr;--r2:34fr}.class[data-split="3"]{--r1:30fr;--r2:70fr}
+.pane{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--card);overflow:hidden}
+.pane.book{border-bottom:3px solid var(--brand)}
+.mtabs{display:none}
+.class .vbar{padding:5px 6px;gap:4px}.class .btn.sm{padding:5px 8px}
+.class .pane.ai .vbar select{max-width:34vw}
+.focusrow{display:flex;gap:6px;padding:6px 8px 0;align-items:flex-start}.focusrow textarea{flex:1;min-width:0}.focusrow .btn{flex:0 0 auto;height:34px}
+.class #focus{min-height:0;height:34px;padding:6px 10px;font-size:.82rem}
+.class .chips{padding:5px 6px}.class .chips .btn{padding:4px 9px;font-size:.74rem}
+.class .askbar{padding:6px}
+@media(min-width:1000px){.class{grid-template-columns:1.1fr .9fr;grid-template-rows:minmax(0,1fr);height:calc(100vh - var(--hdr))}.pane.book{border-right:1px solid var(--line);border-bottom:0}#splitBtn{display:none}.class #focus{height:auto}}
+.vbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line);align-items:center}
+.vbar select{width:auto;max-width:44vw;padding:6px 8px;font-size:.82rem}.vbar input{width:70px;padding:6px 8px}
+.vbody{flex:1;overflow:auto;background:#e9eef5;text-align:center;position:relative}[data-theme=dark] .vbody{background:#0a0f1c}
+.turnhint{padding:7px;font-size:.72rem;color:var(--muted);background:var(--card);border-bottom:1px solid var(--line)}.vbody img{display:block;margin:0 auto;max-width:none;background:#fff}
+.ptext{padding:14px;text-align:left;white-space:pre-wrap;user-select:text;-webkit-user-select:text;background:var(--card);font-size:.92rem}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:96%;padding:10px 13px;border-radius:14px;font-size:.93rem;word-wrap:break-word;overflow-wrap:anywhere}
+.bub.u{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.e{align-self:flex-start;background:#fee2e2;color:#991b1b}
+.bub p{margin:.35em 0}.bub h4{margin:.7em 0 .2em}.bub ul,.bub ol{padding-left:1.2em;margin:.3em 0}.bub code{background:rgba(100,116,139,.2);padding:1px 5px;border-radius:5px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px;border-top:1px solid var(--line);white-space:nowrap}.chips button{flex:0 0 auto}
+.askbar{display:flex;gap:8px;padding:8px;border-top:1px solid var(--line)}.askbar textarea{flex:1;height:44px}
+/* exam */
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;margin:8px 0;cursor:pointer;font:inherit}
+.opt b{flex:0 0 26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.opt.sel{border-color:var(--brand);background:rgba(29,78,216,.08)}.opt.sel b{background:var(--brand);color:#fff}
+.opt.right{border-color:var(--ok);background:rgba(22,163,74,.1)}.opt.wrong{border-color:var(--bad);background:rgba(220,38,38,.08)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.pal button{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:.8rem}
+.pal .ans{background:var(--brand);color:#fff;border-color:var(--brand)}.pal .mk{outline:2px solid var(--warn)}.pal .cur{box-shadow:0 0 0 3px var(--brand2)}
+.timer{font-weight:800;font-variant-numeric:tabular-nums}.timer.low{color:var(--bad)}
+.ai-out{white-space:normal}
+</style>
+</head>
+<body>
+<div id="hdr">
+  <button class="ib" id="menuBtn" aria-label="Menu">☰</button>
+  <div class="logo">AZ <span>SMART TUTOR</span> <small style="font-size:.6em;color:var(--muted);font-weight:700">JUNIOR</small></div>
+  <div class="sp"></div>
+  <button class="ib" id="themeBtn" aria-label="Theme">🌓</button>
+</div>
+<nav id="drawer"></nav><div id="shade"></div>
+<main id="view"><div class="loading"><span class="spin"></span> Loading…</div></main>
+<nav id="bnav">
+  <a href="#/home"><b>🏠</b>Home</a><a href="#/books"><b>📚</b>Books</a><a href="#/exams"><b>📝</b>Exams</a><a href="#/notes"><b>🗒️</b>Notes</a><a href="#/profile"><b>👤</b>Me</a>
+</nav>
+<div id="toasts"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, collection, query, where, limit, arrayUnion, increment } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAuzltF9M5kUIBWLz7fQ23RO1uzDUvbmiI",
+  authDomain: "az-study.firebaseapp.com",
+  projectId: "az-study",
+  storageBucket: "az-study.firebasestorage.app",
+  messagingSenderId: "399248762655",
+  appId: "1:399248762655:web:5779a95267deb65cfa322a",
+  measurementId: "G-2W5Y82YR0K"
+};
+// ====== CONFIGURE THESE TWO AFTER DEPLOYING THE WORKER ======
+const API = '';   // your Cloudflare Worker URL
+const VAPID_KEY = '';  // Firebase console > Project settings > Cloud Messaging > Web Push certificates (optional; enables reminders when app is closed)
+// ============================================================
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad4 = (n) => String(n).padStart(4, '0');
+const LET = 'ABCDEF';
+const S = { user: null, profile: null, subjects: [], books: [], progress: {}, results: null, isAdmin: false, timers: [], urlCache: new Map(), chunkCache: new Map(), schedules: null };
+const LANGS = { en: 'English', am: 'አማርኛ', om: 'Afaan Oromoo' };
+
+/* ---------- UI helpers ---------- */
+function toast(msg, type = '') { const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; $('#toasts').appendChild(t); setTimeout(() => t.remove(), type === 'err' ? 6000 : 3000); }
+function view(html, wide = false) { const v = $('#view'); v.className = wide ? 'wide' : ''; v.innerHTML = html; v.scrollTop = 0; window.scrollTo(0, 0); }
+function modal(html) { const bg = document.createElement('div'); bg.className = 'modalbg'; bg.innerHTML = `<div class="modal">${html}</div>`; bg.addEventListener('mousedown', (e) => { if (e.target === bg) bg.remove(); }); document.body.appendChild(bg); bg.close = () => bg.remove(); return bg; }
+const fmtTime = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return (h ? h + ':' : '') + String(m).padStart(h ? 2 : 1, '0') + ':' + String(x).padStart(2, '0'); };
+const fmtDate = (ms) => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const streamName = () => 'General (Grade 9–10)';
+const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+function setTimer(fn, ms) { const id = setInterval(fn, ms); S.timers.push(id); return id; }
+function errMsg(e) {
+  const c = e && e.code ? String(e.code) : '';
+  if (c.includes('permission-denied')) return 'Not allowed (permission denied). Please log in again or contact the administrator.';
+  if (c.includes('unavailable') || /network|fetch/i.test(e?.message || '')) return 'Network problem. Check your internet connection and try again.';
+  return e?.message || 'Something went wrong.';
+}
+
+async function api(path, body) {
+  let tok;
+  try { tok = await auth.currentUser.getIdToken(); } catch { throw new Error('Please sign in again.'); }
+  if (API.includes('YOUR-SUBDOMAIN')) throw new Error('The backend address is not configured yet (set API in app.html).');
+  let r;
+  try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify(body || {}) }); }
+  catch { throw new Error('Cannot reach the server. Check your internet connection.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Server error (' + r.status + ')');
+  return j;
+}
+
+/* ---------- Markdown + math ---------- */
+function md(src) {
+  const maths = [];
+  src = String(src || '').replace(/\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$[^$\n]+?\$/g, (m) => { maths.push(m); return '\u0000' + (maths.length - 1) + '\u0000'; });
+  const inl = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[\s(])\*(?!\s)([^*]+?)\*(?=[\s).,;:!?]|$)/g, '$1<em>$2</em>');
+  let out = '', list = null;
+  const close = () => { if (list) { out += `</${list}>`; list = null; } };
+  for (const raw of src.split('\n')) {
+    const line = raw.trimEnd(); let m;
+    if (!line.trim()) { close(); continue; }
+    if ((m = line.match(/^#{1,4}\s+(.*)/))) { close(); out += `<h4>${inl(m[1])}</h4>`; }
+    else if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (list !== 'ul') { close(); out += '<ul>'; list = 'ul'; } out += `<li>${inl(m[1])}</li>`; }
+    else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== 'ol') { close(); out += '<ol>'; list = 'ol'; } out += `<li>${inl(m[1])}</li>`; }
+    else { close(); out += `<p>${inl(line)}</p>`; }
+  }
+  close();
+  return out.replace(/\u0000(\d+)\u0000/g, (_, i) => esc(maths[i]));
+}
+function math(el) {
+  if (!window.renderMathInElement) { setTimeout(() => window.renderMathInElement && math(el), 600); return; }
+  try { window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch {}
+}
+
+/* ---------- Retrieval helpers (RAG) ---------- */
+const STOP = new Set('the and for are with that this from have has was were will would can could their there which what when where who whom how why not but you your about into than then them they these those been being also such some any all each more most other only over under between through during before after above below very just should may might must does did done its our out off per use used using one two three page unit figure example exercise'.split(' '));
+function words(text) { return (String(text || '').toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) || []).filter((w) => !STOP.has(w) && !/^\d+$/.test(w)); }
+function extractTerms(text, n = 40) { const f = {}; for (const w of words(text)) f[w] = (f[w] || 0) + 1; return Object.entries(f).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length).slice(0, n).map((x) => x[0]); }
+
+async function getChunk(bookId, p) {
+  const k = bookId + '_' + pad4(p);
+  if (S.chunkCache.has(k)) return S.chunkCache.get(k);
+  try { const s = await getDoc(doc(db, 'textbookChunks', k)); const v = s.exists() ? s.data() : null; S.chunkCache.set(k, v); return v; } catch { return null; }
+}
+async function retrieve(book, text, skipPdf) {
+  const terms = extractTerms(text, 14).map((w) => book.id + ':' + w).slice(0, 30);
+  if (!terms.length) return [];
+  try {
+    const snap = await getDocs(query(collection(db, 'textbookChunks'), where('terms', 'array-contains-any', terms), limit(14)));
+    const set = new Set(terms);
+    return snap.docs.map((d) => d.data()).filter((c) => c.pdfIndex !== skipPdf).map((c) => ({ c, s: (c.terms || []).filter((t) => set.has(t)).length })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.c);
+  } catch (e) { console.warn('retrieval failed', e); return []; }
+}
+
+/* ---------- Book helpers ---------- */
+const printedOf = (b, p) => { const m = (b.pageMap || []).filter((s) => s.from <= p).sort((x, y) => y.from - x.from)[0]; return m ? m.printed + (p - m.from) : null; };
+function pdfOf(b, printed) {
+  const segs = (b.pageMap || []).slice().sort((x, y) => x.from - y.from);
+  for (let i = 0; i < segs.length; i++) { const end = i + 1 < segs.length ? segs[i + 1].from - 1 : (b.pageCount || 1) - 1; const p = segs[i].from + (printed - segs[i].printed); if (p >= segs[i].from && p <= end) return p; }
+  return null;
+}
+const unitAt = (b, p) => (b.units || []).filter((u) => u.start <= p).sort((x, y) => y.start - x.start)[0] || null;
+const topicAt = (u, p) => (u?.topics || []).filter((t) => t.start <= p).sort((x, y) => y.start - x.start)[0] || null;
+const visibleBooks = () => S.books.filter((b) => (b.streams || []).includes(S.profile.stream));
+
+/* ---------- Data loading ---------- */
+async function loadAll(uid) {
+  const ps = await getDoc(doc(db, 'users', uid));
+  if (!ps.exists()) throw new Error('Your profile is missing. Please register again.');
+  S.profile = ps.data();
+  const [sub, books, prog, adm] = await Promise.all([
+    getDocs(collection(db, 'subjects')).catch(() => ({ docs: [] })),
+    getDocs(query(collection(db, 'textbooks'), where('status', '==', 'published'))).catch(() => ({ docs: [] })),
+    getDoc(doc(db, 'studentProgress', uid)).catch(() => null),
+    getDoc(doc(db, 'admins', uid)).catch(() => null),
+  ]);
+  S.subjects = sub.docs.map((d) => ({ id: d.id, ...d.data() }));
+  S.books = books.docs.map((d) => ({ id: d.id, ...d.data() }));
+  S.progress = prog && prog.exists() ? prog.data() : {};
+  S.isAdmin = !!(adm && adm.exists());
+}
+async function loadResults(force) {
+  if (S.results && !force) return S.results;
+  const snap = await getDocs(query(collection(db, 'examResults'), where('uid', '==', S.user.uid), limit(60)));
+  S.results = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => b.submittedAt - a.submittedAt);
+  return S.results;
+}
+function weakFrom(results, n = 8) {
+  const t = {};
+  for (const r of results.slice(0, 10)) for (const [k, v] of Object.entries(r.byTopic || {})) { t[k] ||= { total: 0, correct: 0 }; t[k].total += v.total; t[k].correct += v.correct; }
+  return Object.entries(t).filter(([, v]) => v.total >= 2 && v.correct / v.total < 0.6).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total).slice(0, n);
+}
+async function saveProfile(patch) { await updateDoc(doc(db, 'users', S.user.uid), patch); Object.assign(S.profile, patch); }
+
+/* ---------- Router ---------- */
+const NAV = [['home', '🏠', 'Dashboard'], ['subjects', '🎓', 'Subject Library'], ['books', '📚', 'Textbook Library'], ['class', '🧑‍🏫', 'AI Classroom'], ['practice', '🎯', 'Practice Center'], ['exams', '📝', 'Examination Center'], ['national', '🏛️', 'Mixed Exam (G9 & 10)'], ['progress', '📈', 'Learning Progress'], ['notes', '🗒️', 'My Notes'], ['schedule', '📅', 'Study Schedule'], ['setup', '🎒', 'Grade & Language'], ['profile', '👤', 'Profile & Settings']];
+function buildDrawer() {
+  $('#drawer').innerHTML = NAV.map(([k, i, t]) => `<a href="#/${k}" data-k="${k}">${i} ${t}</a>`).join('') + (S.isAdmin ? '<a href="admin.html">🛠️ Admin Dashboard</a>' : '');
+}
+const routes = {};
+function route() {
+  S.timers.forEach(clearInterval); S.timers = []; S.cleanup && S.cleanup(); S.cleanup = null;
+  const h = location.hash.replace(/^#\/?/, '') || 'home';
+  const [pathPart, qs] = h.split('?'); const parts = pathPart.split('/'); const name = parts[0];
+  const q = Object.fromEntries(new URLSearchParams(qs || ''));
+  $$('#drawer a').forEach((a) => a.classList.toggle('on', a.dataset.k === name));
+  $$('#bnav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#/' + name));
+  $('#drawer').classList.remove('open'); $('#shade').classList.remove('on');
+  const fn = routes[name] || routes.home;
+  Promise.resolve(fn(parts.slice(1), q)).catch((e) => { console.error(e); view(`<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><a class="btn" href="#/home">Back to dashboard</a></div>`); });
+}
+
+/* ================= DASHBOARD ================= */
+routes.home = async () => {
+  view('<div class="loading"><span class="spin"></span></div>');
+  let results = []; try { results = await loadResults(); } catch {}
+  const weak = weakFrom(results, 5);
+  const last = S.progress.last;
+  const books = visibleBooks();
+  let sched = []; try { sched = await loadSchedules(); } catch {}
+  const next = nextSessions(sched).slice(0, 3);
+  const total = books.reduce((s, b) => s + (b.pageCount || 0), 0);
+  const seen = books.reduce((s, b) => s + ((S.progress.books?.[b.id]?.seen || []).length), 0);
+  view(`
+  <h2>Hello, ${esc((S.profile.name || '').split(' ')[0])} 👋</h2>
+  <p class="muted">Grade ${S.profile.grade} · ${streamName(S.profile.stream)} · ${LANGS[S.profile.lang]} · ${S.profile.mode === 'ai' ? 'AI-controlled' : 'Student-controlled'} learning</p>
+  <div class="grid">
+    <div class="card"><h3>▶ Continue learning</h3>${last ? `<p><b>${esc(last.title)}</b><br><span class="muted small">Page ${last.printed ?? '—'} (PDF ${last.pdf + 1})</span></p><a class="btn" href="#/class/${last.bookId}?p=${last.pdf}">Open classroom</a>` : `<p class="muted">You have not opened a textbook yet.</p><a class="btn" href="#/books">Choose a textbook</a>`}</div>
+    <div class="card"><h3>📈 Progress</h3><div class="bar"><i style="width:${pct(seen, total)}%"></i></div><p class="small muted">${seen} of ${total || 0} textbook pages studied (${pct(seen, total)}%)</p><a href="#/progress">See details →</a></div>
+    <div class="card"><h3>📅 Upcoming sessions</h3>${next.length ? next.map((s) => `<div class="small">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][s.day]} ${s.time} · ${esc(s.subject || 'Study')}${s.topic ? ' — ' + esc(s.topic) : ''}</div>`).join('') : '<p class="muted small">No sessions planned.</p>'}<a href="#/schedule">Manage schedule →</a></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>📝 Recent exam results</h3>${results.slice(0, 4).map((r) => `<a href="#/results/${r.id}" style="display:flex;justify-content:space-between;padding:6px 0;color:var(--text)"><span class="small">${fmtDate(r.submittedAt)} · ${esc(r.type)}${r.subject ? ' · ' + esc(r.subject) : ''}</span><b>${r.percentage}%</b></a>`).join('') || '<p class="muted small">No exams taken yet.</p>'}<a class="btn sm sec" href="#/exams">Take an exam</a></div>
+    <div class="card"><h3>💡 Recommended topics</h3>${weak.length ? weak.map(([k, v]) => `<div class="small" style="margin:5px 0">${esc(k)} <span class="chip bad">${pct(v.correct, v.total)}%</span></div>`).join('') + '<a class="btn sm" href="#/practice">Practice my mistakes</a>' : '<p class="muted small">Take an exam and your weak topics will appear here.</p>'}</div>
+    <div class="card"><h3>🎯 Quick start</h3><div class="row"><a class="btn sm" href="#/practice">Quick practice</a><a class="btn sm sec" href="#/national">Mixed exam</a><a class="btn sm sec" href="#/notes">My notes</a></div></div>
+  </div>`);
+};
+
+/* ================= GRADE & STREAM ================= */
+routes.setup = () => {
+  const p = S.profile;
+  view(`<h2>Grade &amp; language</h2><div class="card" style="max-width:520px">
+  <label>Grade</label><select id="g"><option value="9">Grade 9</option><option value="10">Grade 10</option></select>
+  <label>Level</label><select id="s"><option value="GEN">General (Grade 9–10)</option></select>
+  <label>Preferred explanation language (English is the default teaching language)</label><select id="l"><option value="en">English</option><option value="am">አማርኛ (Amharic)</option><option value="om">Afaan Oromoo</option></select>
+  <p><button class="btn" id="save">Save</button></p></div>`);
+  $('#g').value = p.grade; $('#s').value = p.stream; $('#l').value = p.lang;
+  $('#save').onclick = async () => { try { await saveProfile({ grade: +$('#g').value, stream: $('#s').value, lang: $('#l').value }); toast('Saved', 'ok'); location.hash = '#/subjects'; } catch (e) { toast(errMsg(e), 'err'); } };
+};
+
+/* ================= SUBJECT & TEXTBOOK LIBRARY ================= */
+routes.subjects = () => {
+  const books = visibleBooks().filter((b) => b.grade === S.profile.grade || true);
+  const by = {}; for (const b of books) (by[b.subjectName || 'Other'] ||= []).push(b);
+  view(`<h2>Subject Library</h2><p class="muted">Grade 9 &amp; 10 books. Tap a unit or topic to open it in the classroom.</p>
+  ${Object.keys(by).sort().map((sn) => `<div class="card"><h3>${esc(sn)}</h3>${by[sn].sort((a, b) => a.grade - b.grade).map((b) => `<details style="margin:6px 0"><summary><b>Grade ${b.grade}</b> — ${esc(b.title)}</summary>
+    <div style="padding:6px 0 6px 12px">${(b.units || []).map((u) => `<div style="margin:6px 0"><a href="#/class/${b.id}?p=${u.start}"><b>${esc(u.title)}</b></a>${(u.topics || []).map((t) => `<div class="small" style="padding-left:12px">• <a href="#/class/${b.id}?p=${t.start}">${esc(t.title)}</a></div>`).join('')}</div>`).join('') || `<a class="btn sm" href="#/class/${b.id}">Open book</a>`}</div></details>`).join('')}</div>`).join('') || '<div class="empty">No published textbooks for your stream yet. The administrator will add them soon.</div>'}`);
+};
+routes.books = () => {
+  view(`<h2>Textbook Library</h2><div class="row"><select id="gf" class="f" style="max-width:180px"><option value="0">All grades</option><option value="9">Grade 9</option><option value="10">Grade 10</option></select><input id="bf" class="f" placeholder="Search subject or title…"></div><div class="grid" id="bl" style="margin-top:12px"></div>`);
+  $('#gf').value = String(S.profile.grade);
+  const draw = () => {
+    const g = +$('#gf').value, t = $('#bf').value.toLowerCase();
+    const l = visibleBooks().filter((b) => (!g || b.grade === g) && (b.title + ' ' + b.subjectName).toLowerCase().includes(t));
+    $('#bl').innerHTML = l.map((b) => `<a class="card" href="#/class/${b.id}" style="color:var(--text);margin:0"><div style="font-size:2rem">📘</div><b>${esc(b.title)}</b><div class="small muted">${esc(b.subjectName)} · Grade ${b.grade}</div><div class="small muted">${b.pageCount || 0} pages</div>${S.progress.books?.[b.id] ? `<div class="bar" style="margin-top:8px"><i style="width:${pct((S.progress.books[b.id].seen || []).length, b.pageCount)}%"></i></div>` : ''}</a>`).join('') || '<div class="empty" style="grid-column:1/-1">No books found.</div>';
+  };
+  $('#gf').onchange = draw; $('#bf').oninput = draw; draw();
+};
+
+/* ================= AI CLASSROOM ================= */
+routes.class = async (args, q) => {
+  let bookId = args[0];
+  if (!bookId) {
+    const l = S.progress.last?.bookId; if (l && S.books.find((b) => b.id === l)) { location.hash = '#/class/' + l + '?p=' + (S.progress.last.pdf || 0); return; }
+    return view('<div class="empty"><p>Choose a textbook to open the AI classroom.</p><a class="btn" href="#/books">Textbook Library</a></div>');
+  }
+  const book = S.books.find((b) => b.id === bookId);
+  if (!book) return view('<div class="empty"><p>This textbook is not available (not published or not for your stream).</p><a class="btn" href="#/books">Back to library</a></div>');
+  let cur = Math.min(Math.max(parseInt(q.p ?? S.progress.books?.[bookId]?.last ?? (book.units?.[0]?.start ?? 0), 10) || 0, 0), Math.max(0, (book.pageCount || 1) - 1));
+  let zoom = 1, showText = false, chat = [], busy = false, archives = [];
+  const convRef = doc(db, 'aiConversations', S.user.uid + '_' + bookId);
+  try { const c = await getDoc(convRef); if (c.exists()) { chat = (c.data().messages || []).filter((m) => m.role !== 'err'); archives = c.data().archives || []; } } catch {}
+  const saveChat = debounce(() => setDoc(convRef, { uid: S.user.uid, bookId, messages: chat.filter((m) => m.role !== 'err').slice(-30).map((m) => ({ role: m.role, text: String(m.text).slice(0, 6000) })), updatedAt: Date.now() }, { merge: true }).catch(() => {}), 1500);
+
+  view(`
+  <div class="class" id="cls" data-split="2">
+    <div class="mtabs"><button id="tBook" class="on">📖 Textbook</button><button id="tAI">🧑‍🏫 AI Teacher</button></div>
+    <section class="pane book">
+      <div class="vbar">
+        <select id="uSel" title="Unit"></select><select id="tSel" title="Topic"></select>
+      </div>
+      <div class="vbar">
+        <button class="btn sm sec" id="prev">◀</button>
+        <span class="small">Page</span><input id="pgIn" inputmode="numeric" title="Printed page number"><button class="btn sm" id="go">Go</button>
+        <button class="btn sm sec" id="next">▶</button>
+        <button class="btn sm sec" id="zo">−</button><button class="btn sm sec" id="zi">＋</button>
+        <button class="btn sm sec" id="txt">Aa Text</button><button class="btn sm sec" id="srch">🔎</button><button class="btn sm sec" id="note">📝</button>
+        <span class="small muted" id="pgInfo"></span>
+      </div>
+      <div class="vbody" id="vb"></div>
+    </section>
+    <section class="pane ai">
+      <div class="vbar"><b>🧑‍🏫 AI Teacher</b><button class="btn sm sec" id="splitBtn" title="Resize book / teacher">⬍</button><button class="btn sm sec" id="newChat" title="Save this chat and start a new one">➕ New</button><button class="btn sm sec" id="hist" title="Saved chats">🕘 History</button><span class="sp"></span>
+        <select id="mode" title="Learning mode"><option value="student">Student-controlled</option><option value="ai">AI-controlled</option></select>
+        <select id="lang" title="Explanation language"><option value="en">English</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option></select>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="focusrow"><textarea id="focus" rows="1" placeholder="Selected text / formula / question (select text in “Aa Text”, or type or paste here)"></textarea><button class="btn sm" id="focusSend" title="Send this text to the teacher">Send ➤</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="askbar"><textarea id="ask" placeholder="Ask your teacher…" rows="1"></textarea><button class="btn" id="send">Send</button></div>
+    </section>
+  </div>`, true);
+
+  $('#mode').value = S.profile.mode || 'student'; $('#lang').value = S.profile.lang || 'en';
+  $('#mode').onchange = async () => { try { await saveProfile({ mode: $('#mode').value }); drawChips(); toast($('#mode').value === 'ai' ? 'AI-controlled learning' : 'Student-controlled learning', 'ok'); } catch (e) { toast(errMsg(e), 'err'); } };
+  $('#lang').onchange = async () => { try { await saveProfile({ lang: $('#lang').value }); toast('Explanation language: ' + LANGS[$('#lang').value], 'ok'); } catch (e) { toast(errMsg(e), 'err'); } };
+  $('#splitBtn').onclick = () => { const c = $('#cls'); c.dataset.split = (+c.dataset.split % 3) + 1; };
+  $('#tBook').onclick = () => { $('#cls').classList.remove('show-ai'); $('#tBook').classList.add('on'); $('#tAI').classList.remove('on'); };
+  $('#tAI').onclick = () => { $('#cls').classList.add('show-ai'); $('#tAI').classList.add('on'); $('#tBook').classList.remove('on'); const m = $('#msgs'); m.scrollTop = m.scrollHeight; };
+
+  /* --- viewer --- */
+  function fillSelects() {
+    const u = unitAt(book, cur);
+    $('#uSel').innerHTML = '<option value="-1">— Units —</option>' + (book.units || []).map((x, i) => `<option value="${i}" ${x === u ? 'selected' : ''}>${esc(x.title)}</option>`).join('');
+    const tp = u?.topics || [], t = topicAt(u, cur);
+    $('#tSel').innerHTML = '<option value="-1">— Topics —</option>' + tp.map((x, i) => `<option value="${i}" ${x === t ? 'selected' : ''}>${esc(x.title)}</option>`).join('');
+  }
+  $('#uSel').onchange = () => { const u = (book.units || [])[+$('#uSel').value]; if (u) goPage(u.start); };
+  $('#tSel').onchange = () => { const u = unitAt(book, cur); const t = (u?.topics || [])[+$('#tSel').value]; if (t) goPage(t.start); };
+  async function ensureUrls(p) {
+    const need = [p, p + 1, p - 1, p + 2].filter((i) => i >= 0 && i < book.pageCount && !S.urlCache.has(bookId + ':' + i));
+    if (!need.length) return;
+    const r = await api('/api/page-urls', { bookId, ids: need.slice(0, 8) });
+    for (const [i, u] of Object.entries(r.urls)) S.urlCache.set(bookId + ':' + i, u);
+  }
+  async function goPage(p, silent, where) {
+    p = Math.min(Math.max(p, 0), (book.pageCount || 1) - 1); cur = p;
+    const pr = printedOf(book, p);
+    $('#pgIn').value = pr ?? ''; $('#pgInfo').textContent = `${pr != null ? 'p.' + pr : 'front matter'} · PDF ${p + 1}/${book.pageCount}`;
+    fillSelects();
+    history.replaceState(null, '', `#/class/${bookId}?p=${p}`);
+    const vb = $('#vb');
+    if (showText) { vb.innerHTML = '<div class="loading"><span class="spin"></span></div>'; const c = await getChunk(bookId, p); if (cur !== p) return; vb.innerHTML = `<div class="ptext" id="ptext">${c ? esc(c.text) : 'No extracted text for this page.'}</div>`; const pt = $('#ptext'); const grab = () => { const s = (window.getSelection().toString() || '').trim(); if (s && pt.contains(window.getSelection().anchorNode)) $('#focus').value = s.slice(0, 1500); }; pt.addEventListener('mouseup', grab); pt.addEventListener('touchend', () => setTimeout(grab, 300)); pt.addEventListener('keyup', grab); }
+    else {
+      vb.innerHTML = '<div class="loading"><span class="spin"></span> Loading page…</div>';
+      try {
+        await ensureUrls(p); if (cur !== p) return;
+        const img = new Image(); img.alt = 'Textbook page ' + (pr ?? p + 1); img.style.width = zoom * 100 + '%';
+        img.onload = () => { vb.innerHTML = ''; const last = (book.pageCount || 1) - 1; if (p > 0) vb.insertAdjacentHTML('beforeend', '<div class="turnhint">⬆ Scroll up again for the previous page</div>'); vb.appendChild(img); if (p < last) vb.insertAdjacentHTML('beforeend', '<div class="turnhint">⬇ Keep scrolling for the next page</div>'); vb.scrollTop = where === 'end' ? vb.scrollHeight : (p > 0 ? 34 : 0); };
+        img.onerror = () => { vb.innerHTML = `<div class="empty">The page image could not be loaded.<br>The book may not be processed yet.<br><button class="btn sm" id="rt">Retry</button></div>`; $('#rt').onclick = () => { S.urlCache.delete(bookId + ':' + p); goPage(p); }; };
+        img.src = S.urlCache.get(bookId + ':' + p);
+      } catch (e) { vb.innerHTML = `<div class="empty">${esc(errMsg(e))}<br><button class="btn sm" id="rt">Retry</button></div>`; $('#rt').onclick = () => goPage(p); }
+    }
+    if (!silent) trackSeen(p);
+  }
+  const trackSeen = debounce((p) => {
+    if (p !== cur) return;
+    const u = unitAt(book, p); const pr = printedOf(book, p); const day = new Date().toISOString().slice(0, 10);
+    setDoc(doc(db, 'studentProgress', S.user.uid), { books: { [bookId]: { last: p, seen: arrayUnion(p) } }, last: { bookId, title: book.title, pdf: p, printed: pr, unit: u?.title || '' }, activity: { [day]: increment(1) } }, { merge: true }).then(() => {
+      S.progress.books ||= {}; const b = (S.progress.books[bookId] ||= { seen: [] }); b.last = p; if (!b.seen.includes(p)) b.seen.push(p); S.progress.last = { bookId, title: book.title, pdf: p, printed: pr };
+    }).catch(() => {});
+  }, 3000);
+  /* turn the page by scrolling past the end / start of the page image */
+  { const vb = $('#vb'); let ty = null, tx = 0, st = null, lock = 0;
+    const atEnd = () => vb.scrollTop + vb.clientHeight >= vb.scrollHeight - 3, atTop = () => vb.scrollTop <= 36;
+    const flip = (d) => { if (showText || Date.now() < lock) return; const n = cur + d; if (n < 0 || n >= (book.pageCount || 1)) return; lock = Date.now() + 800; goPage(n, false, d > 0 ? 'top' : 'end'); };
+    vb.addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; st = { end: atEnd(), top: atTop() }; }, { passive: true });
+    vb.addEventListener('touchend', (e) => { if (ty == null) return; const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx; ty = null; if (Math.abs(dy) < 60 || Math.abs(dy) < Math.abs(dx) * 1.5) return; if (dy < 0 && st.end && atEnd()) flip(1); else if (dy > 0 && st.top && atTop()) flip(-1); }, { passive: true });
+    vb.addEventListener('wheel', (e) => { if (e.deltaY > 30 && atEnd()) flip(1); else if (e.deltaY < -30 && atTop()) flip(-1); }, { passive: true });
+  }
+  $('#prev').onclick = () => goPage(cur - 1); $('#next').onclick = () => goPage(cur + 1);
+  $('#go').onclick = () => { const n = parseInt($('#pgIn').value, 10); if (isNaN(n)) return toast('Type a printed page number', 'err'); const p = pdfOf(book, n); if (p == null) return toast('Printed page ' + n + ' is not in this book (check page mapping).', 'err'); goPage(p); };
+  $('#pgIn').onkeydown = (e) => { if (e.key === 'Enter') $('#go').click(); };
+  $('#zi').onclick = () => { zoom = Math.min(3, zoom + 0.25); const i = $('#vb img'); if (i) i.style.width = zoom * 100 + '%'; };
+  $('#zo').onclick = () => { zoom = Math.max(0.5, zoom - 0.25); const i = $('#vb img'); if (i) i.style.width = zoom * 100 + '%'; };
+  $('#txt').onclick = () => { showText = !showText; $('#txt').classList.toggle('sec', !showText); goPage(cur, true); };
+  $('#srch').onclick = () => {
+    const m = modal(`<h3>Search this book</h3><div class="row"><input class="f" id="sq" placeholder="word or phrase, or a printed page number"><button class="btn" id="sgo">Search</button></div><div id="sres" style="margin-top:10px"></div>`);
+    const run = async () => {
+      const t = $('#sq', m).value.trim(); if (!t) return;
+      if (/^\d+$/.test(t)) { const p = pdfOf(book, +t); if (p == null) return toast('No such printed page', 'err'); m.close(); return goPage(p); }
+      $('#sres', m).innerHTML = '<span class="spin"></span>';
+      const r = await retrieve(book, t, -1);
+      $('#sres', m).innerHTML = r.length ? r.map((c) => { const i = c.text.toLowerCase().indexOf(words(t)[0] || '\u0001'); const sn = c.text.slice(Math.max(0, i - 60), Math.max(0, i) + 140); return `<div class="card" style="cursor:pointer;margin:6px 0" data-p="${c.pdfIndex}"><b>Page ${printedOf(book, c.pdfIndex) ?? '—'}</b><div class="small muted">${esc(sn)}…</div></div>`; }).join('') : '<p class="muted">No matching pages found.</p>';
+      $$('#sres [data-p]', m).forEach((el) => (el.onclick = () => { m.close(); goPage(+el.dataset.p); }));
+    };
+    $('#sgo', m).onclick = run; $('#sq', m).onkeydown = (e) => e.key === 'Enter' && run(); $('#sq', m).focus();
+  };
+  $('#note').onclick = () => noteModal({ bookId, pdf: cur, printed: printedOf(book, cur), subject: book.subjectName, topic: topicAt(unitAt(book, cur), cur)?.title || unitAt(book, cur)?.title || '' });
+
+  /* --- AI --- */
+  function drawMsgs() {
+    const box = $('#msgs');
+    if (!chat.length) { box.innerHTML = `<div class="empty">Hi! I'm your AI teacher. Open a page and tap <b>Explain this page</b>, or ask me anything about this lesson.${S.profile.mode === 'ai' ? '<br>Tap <b>Start lesson</b> and I will guide you step by step.' : ''}</div>`; return; }
+    box.innerHTML = chat.map((m) => m.role === 'user' ? `<div class="bub u">${esc(m.text)}</div>` : m.role === 'err' ? `<div class="bub e">${esc(m.text)}</div>` : `<div class="bub a ai-out">${md(m.text)}</div>`).join('') + (busy ? '<div class="bub a"><span class="spin"></span> Thinking…</div>' : '');
+    math(box); box.scrollTop = box.scrollHeight;
+  }
+  const ACTIONS = [
+    ['page', '📄 Explain this page', false], ['sel', '✂️ Explain selection', true], ['formula', '∑ Explain formula', true], ['example', '📌 Explain example', true], ['solve', '🧮 Solve this question', true],
+    ['note', '📝 Short note', false], ['another', '➕ Another example', false], ['practice', '✏️ Practice questions', false], ['check', '✅ Check my understanding', false],
+  ];
+  function instr(k, pr) {
+    return ({
+      page: `Explain this page (printed page ${pr}) step by step like a teacher: start with the main idea, then walk through the key points, definitions, formulas and examples that appear on it.`,
+      sel: 'Explain the selected text clearly and simply, with a small example if it helps.',
+      formula: 'Explain this formula: what it means, why it is used, what each symbol represents with its unit, and where it comes from if appropriate. Then show a short worked substitution.',
+      example: 'Explain this example completely, step by step, following the textbook method.',
+      solve: 'Solve this question using the full step-by-step teaching structure (understand, given, required, formula, explain formula, substitute, calculate, final answer, verify, practice).',
+      another: 'Give another worked example on the same topic, with full steps. Label it as AI-generated.',
+      practice: 'Create 5 practice questions on this topic with increasing difficulty (label them AI-generated). Do not give the answers yet; I will try first.',
+      check: 'Check my understanding of this topic: ask me ONE question now and wait for my answer before asking the next.',
+      start: 'Start teaching this topic from the beginning in small steps, then ask me one short question to check understanding.',
+      next: 'Continue the lesson: if my last answer showed I understood, teach the next small part; otherwise re-explain differently. End with one short question.',
+    })[k];
+  }
+  function drawChips() {
+    const ai = $('#mode').value === 'ai';
+    $('#chips').innerHTML = (ai ? '<button class="btn sm" data-k="start">▶ Start lesson</button><button class="btn sm" data-k="next">⏭ Continue</button>' : '') + ACTIONS.map(([k, l]) => `<button class="btn sm sec" data-k="${k}">${l}</button>`).join('');
+    $$('#chips button').forEach((b) => (b.onclick = () => action(b.dataset.k)));
+  }
+  function action(k) {
+    if (k === 'note') return makeNote();
+    const need = ACTIONS.find((a) => a[0] === k)?.[2]; const focus = $('#focus').value.trim();
+    if (need && !focus) { toast('First select text in “Aa Text”, or type/paste the formula or question in the box.', 'err'); $('#focus').focus(); return; }
+    ask(instr(k, printedOf(book, cur) ?? cur + 1), { focus, label: ACTIONS.find((a) => a[0] === k)?.[1] || (k === 'start' ? '▶ Start lesson' : '⏭ Continue'), cacheKey: k === 'page' ? 'page' : null });
+  }
+  async function ask(question, { focus = '', label, cacheKey } = {}) {
+    if (busy) return; if (!question.trim()) return;
+    busy = true; chat.push({ role: 'user', text: label || question }); drawMsgs();
+    $('#cls').classList.add('show-ai'); $('#tAI').classList.add('on'); $('#tBook').classList.remove('on');
+    const ck = cacheKey ? `az-ai:${bookId}:${cur}:${S.profile.lang}:${S.profile.mode}:${cacheKey}` : null;
+    try {
+      let text = ck && localStorage.getItem(ck);
+      if (!text) {
+        const pr = printedOf(book, cur), u = unitAt(book, cur), t = topicAt(u, cur);
+        const c = await getChunk(bookId, cur);
+        const passages = []; if (c) passages.push({ unit: u?.title, printed: pr, text: c.text, current: true });
+        const extra = await retrieve(book, question + ' ' + focus, cur);
+        for (const x of extra) passages.push({ unit: unitAt(book, x.pdfIndex)?.title, printed: printedOf(book, x.pdfIndex), text: x.text });
+        const history = chat.slice(0, -1).filter((m) => m.role === 'user' || m.role === 'ai').slice(-8);
+        const r = await api('/api/chat', { question, focus, lang: S.profile.lang, teachMode: S.profile.mode, passages, history, context: { grade: S.profile.grade, stream: S.profile.stream, subject: book.subjectName, bookTitle: book.title, unit: u?.title, topic: t?.title, printedPage: pr, pdfPage: cur + 1 } });
+        text = r.text; if (ck) try { localStorage.setItem(ck, text); } catch {}
+      }
+      chat.push({ role: 'ai', text });
+    } catch (e) { chat.push({ role: 'err', text: '⚠️ ' + errMsg(e) }); }
+    busy = false; drawMsgs(); saveChat();
+  }
+  /* --- chat history (New chat saves the old one) --- */
+  async function persistIndex() { await setDoc(convRef, { uid: S.user.uid, bookId, archives, updatedAt: Date.now() }, { merge: true }); }
+  async function archiveCurrent() {
+    const msgs = chat.filter((m) => m.role === 'user' || m.role === 'ai'); if (!msgs.length) return;
+    const id = `${S.user.uid}_${bookId}_a${Date.now()}`; const title = String(msgs.find((m) => m.role === 'user')?.text || 'Chat').slice(0, 70);
+    await setDoc(doc(db, 'aiConversations', id), { uid: S.user.uid, bookId, archived: true, title, at: Date.now(), messages: msgs.slice(-60).map((m) => ({ role: m.role, text: String(m.text).slice(0, 6000) })) });
+    archives.push({ id, title, at: Date.now(), n: msgs.length });
+    while (archives.length > 40) { const o = archives.shift(); deleteDoc(doc(db, 'aiConversations', o.id)).catch(() => {}); }
+    await persistIndex();
+  }
+  $('#newChat').onclick = async () => {
+    if (busy) return; if (!chat.length) return toast('This chat is already empty.');
+    if (!confirm('Start a new chat? The current chat will be saved in 🕘 History so you can open it later.')) return;
+    try { await archiveCurrent(); } catch (e) { return toast(errMsg(e), 'err'); }
+    chat = []; try { Object.keys(localStorage).filter((k) => k.startsWith('az-ai:' + bookId + ':')).forEach((k) => localStorage.removeItem(k)); } catch {}
+    setDoc(convRef, { uid: S.user.uid, bookId, messages: [], archives, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+    drawMsgs(); toast('Saved to History. New chat started.', 'ok');
+  };
+  $('#hist').onclick = () => {
+    const m = modal('<h3>🕘 Previous chats</h3><div id="hl"></div>');
+    const list = () => {
+      $('#hl', m).innerHTML = archives.length ? archives.slice().reverse().map((a) => `<div class="card"><b>${esc(a.title || 'Chat')}</b><div class="small muted">${fmtDate(a.at)} · ${a.n} messages</div><div class="row" style="margin-top:8px"><button class="btn sm" data-o="${a.id}">Open</button><button class="btn sm bad" data-x="${a.id}">Delete</button></div></div>`).join('') : '<div class="empty">No saved chats yet. Press ➕ New to save the current chat here and start a fresh one.</div>';
+      $$('#hl [data-o]', m).forEach((b) => (b.onclick = () => openOld(b.dataset.o)));
+      $$('#hl [data-x]', m).forEach((b) => (b.onclick = async () => { if (!confirm('Delete this saved chat?')) return; try { await deleteDoc(doc(db, 'aiConversations', b.dataset.x)); archives = archives.filter((a) => a.id !== b.dataset.x); await persistIndex(); list(); } catch (e) { toast(errMsg(e), 'err'); } }));
+    };
+    const openOld = async (id) => {
+      $('#hl', m).innerHTML = '<div class="loading"><span class="spin"></span></div>';
+      try {
+        const d = await getDoc(doc(db, 'aiConversations', id)); const msgs = d.exists() ? d.data().messages || [] : [];
+        $('#hl', m).innerHTML = `<div style="max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:8px" id="oldv">${msgs.map((x) => x.role === 'user' ? `<div class="bub u">${esc(x.text)}</div>` : `<div class="bub a ai-out">${md(x.text)}</div>`).join('')}</div><p class="row"><button class="btn" id="cont">Continue this chat</button><button class="btn sec" id="bk">Back</button></p>`;
+        math($('#oldv', m)); $('#bk', m).onclick = list;
+        $('#cont', m).onclick = async () => { try { await archiveCurrent(); chat = msgs.map((x) => ({ role: x.role, text: x.text })); drawMsgs(); saveChat(); m.close(); toast('Chat restored', 'ok'); } catch (e) { toast(errMsg(e), 'err'); } };
+      } catch (e) { toast(errMsg(e), 'err'); list(); }
+    };
+    list();
+  };
+  /* --- short note -> Notebook (student reviews, edits and approves) --- */
+  let noteBusy = false;
+  async function makeNote() {
+    if (noteBusy || busy) return; noteBusy = true; toast('Writing a short note…');
+    try {
+      const pr = printedOf(book, cur), u = unitAt(book, cur), t = topicAt(u, cur), focus = $('#focus').value.trim();
+      const c = await getChunk(bookId, cur); const passages = []; if (c) passages.push({ unit: u?.title, printed: pr, text: c.text, current: true });
+      const r = await api('/api/chat', { noteMode: true, question: 'Write a short study note for this page / topic.', focus, lang: S.profile.lang, passages, context: { grade: S.profile.grade, stream: S.profile.stream, subject: book.subjectName, bookTitle: book.title, unit: u?.title, topic: t?.title, printedPage: pr, pdfPage: cur + 1 } });
+      noteModal({ bookId, pdf: cur, printed: pr, subject: book.subjectName || '', topic: t?.title || u?.title || '', text: r.text, heading: '📝 Short note — review, edit, then save to your Notebook', saveLabel: 'Save to Notebook', rows: 12 });
+    } catch (e) { toast(errMsg(e), 'err'); }
+    noteBusy = false;
+  }
+  $('#focusSend').onclick = () => { const t = $('#focus').value.trim(); if (!t) return toast('Type, paste or select something first.', 'err'); $('#focus').value = ''; ask(t, { focus: '', label: t }); };
+  $('#focus').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#focusSend').click(); } };
+  $('#send').onclick = () => { const t = $('#ask').value.trim(); if (!t) return; $('#ask').value = ''; ask(t, { focus: $('#focus').value.trim(), label: t }); };
+  $('#ask').onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#send').click(); } };
+  drawChips(); drawMsgs(); goPage(cur);
+};
+
+/* ================= NOTES ================= */
+function noteModal(n) {
+  const m = modal(`<h3>${n.heading || (n.id ? 'Edit note' : 'New note')}</h3>
+  <div class="small muted">${esc(n.subject || '')}${n.printed != null ? ' · page ' + n.printed : ''}</div>
+  <label>Subject</label><input id="nsub" value="${esc(n.subject || '')}"><label>Topic</label><input id="ntop" value="${esc(n.topic || '')}">
+  <label>Note</label><textarea id="ntxt" rows="${n.rows || 6}">${esc(n.text || '')}</textarea>
+  <p class="row"><button class="btn" id="nsave">${n.saveLabel || 'Save'}</button><button class="btn sec" id="ncl">Cancel</button></p>`);
+  $('#ncl', m).onclick = m.close;
+  $('#nsave', m).onclick = async () => {
+    const text = $('#ntxt', m).value.trim(); if (!text) return toast('Write something first.', 'err');
+    const data = { uid: S.user.uid, bookId: n.bookId || '', pdf: n.pdf ?? null, printed: n.printed ?? null, subject: $('#nsub', m).value.trim(), topic: $('#ntop', m).value.trim(), text: text.slice(0, 5000), updatedAt: Date.now() };
+    try { if (n.id) await setDoc(doc(db, 'studentNotes', n.id), data); else await addDoc(collection(db, 'studentNotes'), data); toast('Note saved', 'ok'); m.close(); if (location.hash.startsWith('#/notes')) routes.notes(); } catch (e) { toast(errMsg(e), 'err'); }
+  };
+}
+routes.notes = async () => {
+  view('<div class="loading"><span class="spin"></span></div>');
+  const snap = await getDocs(query(collection(db, 'studentNotes'), where('uid', '==', S.user.uid), limit(300)));
+  const notes = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => b.updatedAt - a.updatedAt);
+  const subs = [...new Set(notes.map((n) => n.subject).filter(Boolean))];
+  view(`<h2>My Notes</h2><div class="row"><button class="btn" id="nn">＋ New note</button><select id="nf" class="f" style="max-width:220px"><option value="">All subjects</option>${subs.map((s) => `<option>${esc(s)}</option>`).join('')}</select><input id="nq" class="f" placeholder="Search notes…"></div><div id="nl" style="margin-top:12px"></div>`);
+  const draw = () => {
+    const f = $('#nf').value, t = $('#nq').value.toLowerCase();
+    const l = notes.filter((n) => (!f || n.subject === f) && (n.text + n.topic).toLowerCase().includes(t));
+    $('#nl').innerHTML = l.map((n) => `<div class="card"><div class="small muted">${esc(n.subject || 'General')}${n.topic ? ' · ' + esc(n.topic) : ''}${n.printed != null ? ' · page ' + n.printed : ''} · ${fmtDate(n.updatedAt)}</div><div style="white-space:pre-wrap;margin:6px 0">${esc(n.text)}</div><div class="row">${n.bookId ? `<a class="btn sm sec" href="#/class/${n.bookId}?p=${n.pdf ?? 0}">Open page</a>` : ''}<button class="btn sm sec" data-e="${n.id}">Edit</button><button class="btn sm bad" data-d="${n.id}">Delete</button></div></div>`).join('') || '<div class="empty">No notes yet.</div>';
+    $$('#nl [data-e]').forEach((b) => (b.onclick = () => noteModal(notes.find((x) => x.id === b.dataset.e))));
+    $$('#nl [data-d]').forEach((b) => (b.onclick = async () => { if (!confirm('Delete this note?')) return; try { await deleteDoc(doc(db, 'studentNotes', b.dataset.d)); notes.splice(notes.findIndex((x) => x.id === b.dataset.d), 1); draw(); toast('Deleted', 'ok'); } catch (e) { toast(errMsg(e), 'err'); } }));
+  };
+  $('#nf').onchange = draw; $('#nq').oninput = draw; $('#nn').onclick = () => noteModal({}); draw();
+};
+
+/* ================= SCHEDULE ================= */
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+async function loadSchedules(force) {
+  if (S.schedules && !force) return S.schedules;
+  const snap = await getDocs(query(collection(db, 'studySchedules'), where('uid', '==', S.user.uid), limit(100)));
+  S.schedules = snap.docs.map((d) => ({ id: d.id, ...d.data() })); return S.schedules;
+}
+function nextSessions(list) {
+  const now = new Date(); const cur = now.getDay() * 1440 + now.getHours() * 60 + now.getMinutes();
+  return list.filter((s) => s.enabled !== false).map((s) => { const [h, m] = s.time.split(':').map(Number); let t = s.day * 1440 + h * 60 + m; if (t < cur) t += 7 * 1440; return { ...s, t }; }).sort((a, b) => a.t - b.t);
+}
+routes.schedule = async () => {
+  view('<div class="loading"><span class="spin"></span></div>');
+  const list = await loadSchedules(true);
+  const subjects = [...new Set(visibleBooks().map((b) => b.subjectName))];
+  const perm = 'Notification' in window ? Notification.permission : 'unsupported';
+  view(`<h2>Study Schedule</h2>
+  <div class="card"><h3>＋ Add a study session</h3><div class="row"><div class="f"><label>Day</label><select id="sd">${DAYS.map((d, i) => `<option value="${i}">${d}</option>`).join('')}</select></div><div class="f"><label>Time</label><input id="st" type="time" step="300" value="18:00"></div></div>
+  <label>Subject</label><input id="ss" list="sl" placeholder="e.g. Mathematics"><datalist id="sl">${subjects.map((s) => `<option value="${esc(s)}">`).join('')}</datalist>
+  <label>Topic</label><input id="sto" placeholder="e.g. Unit 3 — Limits"><label>Goal</label><input id="sg" placeholder="e.g. Finish 10 exercises"><p><button class="btn" id="sadd">Add session</button></p></div>
+  <div class="card"><h3>🔔 Reminders</h3><p class="small muted">Status: <b>${perm === 'granted' ? 'allowed' : perm === 'denied' ? 'blocked in browser settings' : perm === 'unsupported' ? 'not supported on this browser' : 'not enabled yet'}</b>. While this app is open you get in-app reminders. Reminders while the app is closed need push notifications${VAPID_KEY ? '.' : ' (the administrator has not enabled push yet).'}</p><button class="btn sec sm" id="sperm">Enable notifications</button></div>
+  <div id="sl2"></div>`);
+  const draw = () => {
+    $('#sl2').innerHTML = list.sort((a, b) => a.day - b.day || a.time.localeCompare(b.time)).map((s) => `<div class="card row"><div class="f"><b>${DAYS[s.day]} ${s.time}</b><div class="small muted">${esc(s.subject || 'Study')}${s.topic ? ' — ' + esc(s.topic) : ''}${s.goal ? ' · 🎯 ' + esc(s.goal) : ''}</div></div><label style="margin:0"><input type="checkbox" data-t="${s.id}" ${s.enabled !== false ? 'checked' : ''} style="width:auto"> On</label><button class="btn sm bad" data-d="${s.id}">Delete</button></div>`).join('') || '<div class="empty">No sessions yet.</div>';
+    $$('#sl2 [data-d]').forEach((b) => (b.onclick = async () => { try { await deleteDoc(doc(db, 'studySchedules', b.dataset.d)); list.splice(list.findIndex((x) => x.id === b.dataset.d), 1); draw(); } catch (e) { toast(errMsg(e), 'err'); } }));
+    $$('#sl2 [data-t]').forEach((b) => (b.onchange = async () => { try { await updateDoc(doc(db, 'studySchedules', b.dataset.t), { enabled: b.checked }); list.find((x) => x.id === b.dataset.t).enabled = b.checked; } catch (e) { toast(errMsg(e), 'err'); b.checked = !b.checked; } }));
+  };
+  $('#sadd').onclick = async () => {
+    const t = $('#st').value; if (!t) return toast('Choose a time', 'err');
+    let [h, m] = t.split(':').map(Number); m = Math.floor(m / 5) * 5; const time = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); const day = +$('#sd').value;
+    const data = { uid: S.user.uid, day, time, slot: day + '-' + time, subject: $('#ss').value.trim().slice(0, 60), topic: $('#sto').value.trim().slice(0, 100), goal: $('#sg').value.trim().slice(0, 100), enabled: true, createdAt: Date.now() };
+    try { const r = await addDoc(collection(db, 'studySchedules'), data); list.push({ id: r.id, ...data }); draw(); toast('Session added', 'ok'); } catch (e) { toast(errMsg(e), 'err'); }
+  };
+  $('#sperm').onclick = enableNotifications;
+  draw();
+};
+async function enableNotifications() {
+  if (!('Notification' in window)) return toast('This browser does not support notifications.', 'err');
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') return toast('Notifications were not allowed. You will still get in-app reminders while the app is open.', 'err');
+  if (!VAPID_KEY || !('serviceWorker' in navigator)) return toast('Allowed. In-app reminders work while the app is open. Push (app closed) is not configured yet.', 'ok');
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    const { getMessaging, getToken } = await import('https://www.gstatic.com/firebasejs/13.4.0/firebase-messaging.js');
+    const token = await getToken(getMessaging(app), { vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    if (!token) throw new Error('No push token received.');
+    await updateDoc(doc(db, 'users', S.user.uid), { fcmTokens: arrayUnion(token) });
+    toast('Push reminders enabled on this device ✔', 'ok');
+  } catch (e) { toast('Could not enable push: ' + errMsg(e), 'err'); }
+}
+function startReminderLoop() {
+  setInterval(async () => {
+    try {
+      const list = await loadSchedules(); const n = new Date(); const key = n.getDay() + '-' + String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+      if (localStorage.getItem('az-remind') === key) return;
+      const hit = list.filter((s) => s.enabled !== false && s.day === n.getDay() && s.time === key.split('-')[1]);
+      if (!hit.length) return; localStorage.setItem('az-remind', key);
+      const s = hit[0]; const txt = `Study time: ${s.subject || 'your session'}${s.topic ? ' — ' + s.topic : ''}`;
+      toast('⏰ ' + txt, 'ok'); if ('Notification' in window && Notification.permission === 'granted') new Notification('AZ SMART TUTOR', { body: txt });
+    } catch {}
+  }, 20000);
+}
+
+/* ================= PROGRESS ================= */
+routes.progress = async () => {
+  view('<div class="loading"><span class="spin"></span></div>');
+  const results = await loadResults(true).catch(() => []);
+  const weak = weakFrom(results, 10);
+  const books = visibleBooks();
+  const avg = results.length ? Math.round(results.reduce((s, r) => s + r.percentage, 0) / results.length) : 0;
+  const act = S.progress.activity || {}; const days = [...Array(14)].map((_, i) => { const d = new Date(Date.now() - (13 - i) * 864e5).toISOString().slice(0, 10); return [d.slice(5), act[d] || 0]; }); const mx = Math.max(1, ...days.map((d) => d[1]));
+  const tot = results.reduce((a, r) => ({ c: a.c + r.correct, w: a.w + r.incorrect }), { c: 0, w: 0 });
+  view(`<h2>Learning Progress</h2>
+  <div class="grid"><div class="card stat"><b>${results.length}</b>exams taken</div><div class="card stat"><b>${avg}%</b>average score</div><div class="card stat"><b>${tot.c}</b>correct answers</div><div class="card stat"><b>${tot.w}</b>incorrect answers</div></div>
+  <div class="card"><h3>📚 Textbook progress</h3>${books.map((b) => { const s = (S.progress.books?.[b.id]?.seen || []).length; return `<div style="margin:10px 0"><div class="small"><a href="#/class/${b.id}">${esc(b.title)}</a> — ${s}/${b.pageCount || 0} pages</div><div class="bar"><i style="width:${pct(s, b.pageCount)}%"></i></div></div>`; }).join('') || '<p class="muted">No books yet.</p>'}</div>
+  <div class="card"><h3>🗓 Activity (last 14 days)</h3><div style="display:flex;gap:4px;align-items:flex-end;height:70px">${days.map(([d, v]) => `<div title="${d}: ${v}" style="flex:1;background:var(--brand);opacity:${v ? 1 : .15};height:${Math.max(4, (v / mx) * 70)}px;border-radius:4px"></div>`).join('')}</div></div>
+  <div class="card"><h3>⚠️ Weak topics</h3>${weak.map(([k, v]) => `<div style="margin:8px 0"><div class="small">${esc(k)} — ${v.correct}/${v.total}</div><div class="bar r"><i style="width:${pct(v.correct, v.total)}%"></i></div></div>`).join('') || '<p class="muted">No weak topics found yet.</p>'}<a class="btn sm" href="#/practice">Practice again</a></div>
+  <div class="card"><h3>📝 Exam history</h3>${results.map((r) => `<a href="#/results/${r.id}" style="display:flex;justify-content:space-between;color:var(--text);padding:6px 0;border-bottom:1px solid var(--line)"><span class="small">${fmtDate(r.submittedAt)} · ${esc(r.type)}${r.subject ? ' · ' + esc(r.subject) : ''} · ${r.correct}/${r.total}</span><b>${r.percentage}%</b></a>`).join('') || '<p class="muted">No exams yet.</p>'}</div>`);
+};
+
+/* ================= EXAMS ================= */
+async function loadIndex() {
+  const s = await getDoc(doc(db, 'questionIndex', 'main')).catch(() => null);
+  const items = (s && s.exists() ? s.data().items : []).map((x) => { const [id, g, st, subj, d] = x.split('|'); return { id, g: +g, st, subj, d }; }).filter((x) => (x.st === 'BOTH' || x.st === S.profile.stream) && x.g <= 10);
+  const by = {}; for (const i of items) (by[i.subj] ||= { 9: 0, 10: 0, 11: 0, 12: 0 })[i.g]++;
+  return { items, by, total: items.length, g9: items.filter((i) => i.g === 9).length, g10: items.filter((i) => i.g === 10).length };
+}
+async function startExam(params, btn) {
+  if (btn) btn.disabled = true;
+  try {
+    const r = await api('/api/exam/start', params);
+    try { localStorage.setItem('az-exam:' + r.attemptId, JSON.stringify({ questions: r.questions, endsAt: r.endsAt, startedAt: r.startedAt, answers: {}, marked: [] })); } catch {}
+    if (r.shortfall) toast(`Only ${r.questions.length} approved questions are available (you asked for ${r.requested}).`, '');
+    location.hash = '#/exam/run/' + r.attemptId;
+  } catch (e) { toast(errMsg(e), 'err'); if (btn) btn.disabled = false; }
+}
+const bankNote = (ix) => `<p class="small muted">Approved questions available for you: <b>${ix.total}</b> (Grade 9: ${ix.g9}, Grade 10: ${ix.g10}). This is a preparation simulator, not an official government examination service.</p>`;
+routes.practice = async () => {
+  view('<div class="loading"><span class="spin"></span></div>'); const ix = await loadIndex();
+  const subs = Object.keys(ix.by).sort();
+  view(`<h2>Practice Center</h2>${bankNote(ix)}
+  <div class="card"><h3>⚡ Quick practice</h3><label>Subject</label><select id="qs"><option value="">All subjects</option>${subs.map((s) => `<option>${esc(s)}</option>`).join('')}</select>
+  <div class="row" style="margin-top:12px">${[10, 20, 30, 50].map((n) => `<button class="btn" data-n="${n}">${n} questions</button>`).join('')}</div></div>
+  <div class="card"><h3>🔁 Practice again</h3><p class="muted small">Revisit questions you answered incorrectly in your previous exams.</p><button class="btn" id="retry">Practise my mistakes</button></div>`);
+  $$('[data-n]').forEach((b) => (b.onclick = () => startExam({ type: 'quick', count: +b.dataset.n, subject: $('#qs').value }, b)));
+  $('#retry').onclick = (e) => startExam({ type: 'retry' }, e.target);
+};
+routes.exams = async () => {
+  view('<div class="loading"><span class="spin"></span></div>'); const ix = await loadIndex(); const results = await loadResults().catch(() => []);
+  const subs = Object.keys(ix.by).sort();
+  view(`<h2>Examination Center</h2>${bankNote(ix)}
+  <div class="grid">
+    <div class="card"><h3>Grade 9 examination</h3><label>Questions</label><input id="c11" type="number" min="5" max="100" value="50"><label>Minutes</label><input id="m11" type="number" min="5" max="300" value="60"><p><button class="btn" id="b11">Start</button></p></div>
+    <div class="card"><h3>Grade 10 examination</h3><label>Questions</label><input id="c12" type="number" min="5" max="100" value="50"><label>Minutes</label><input id="m12" type="number" min="5" max="300" value="60"><p><button class="btn" id="b12">Start</button></p></div>
+    <div class="card"><h3>Subject-based examination</h3><label>Subject</label><select id="ss">${subs.map((s) => `<option>${esc(s)}</option>`).join('')}</select><label>Questions</label><input id="cs" type="number" min="5" max="100" value="30"><label>Minutes</label><input id="ms" type="number" min="5" max="300" value="40"><p><button class="btn" id="bs">Start</button></p></div>
+  </div>
+  <div class="card"><h3>History</h3>${results.slice(0, 10).map((r) => `<a href="#/results/${r.id}" style="display:flex;justify-content:space-between;color:var(--text);padding:6px 0;border-bottom:1px solid var(--line)"><span class="small">${fmtDate(r.submittedAt)} · ${esc(r.type)}${r.subject ? ' · ' + esc(r.subject) : ''}</span><b>${r.percentage}%</b></a>`).join('') || '<p class="muted small">No exams yet.</p>'}</div>`);
+  $('#b11').onclick = (e) => startExam({ type: 'grade9', count: +$('#c11').value, durationMin: +$('#m11').value }, e.target);
+  $('#b12').onclick = (e) => startExam({ type: 'grade10', count: +$('#c12').value, durationMin: +$('#m12').value }, e.target);
+  $('#bs').onclick = (e) => { if (!$('#ss').value) return toast('No subjects have approved questions yet.', 'err'); startExam({ type: 'subject', subject: $('#ss').value, count: +$('#cs').value, durationMin: +$('#ms').value }, e.target); };
+};
+routes.national = async () => {
+  view('<div class="loading"><span class="spin"></span></div>'); const ix = await loadIndex();
+  view(`<h2>Mixed Exam (Grade 9 &amp; 10)</h2>${bankNote(ix)}
+  <div class="card" style="max-width:560px"><h3>📝 Full mixed exam</h3><p class="small muted">Up to 100 questions, randomly selected from Grade 9 and Grade 10, balanced by subject and difficulty. No duplicates. Every new exam is different when the bank is large enough.</p>
+  <label>Number of questions (max 100)</label><input id="fc" type="number" min="10" max="100" value="100"><label>Duration (minutes)</label><input id="fm" type="number" min="10" max="300" value="180">
+  <ul class="small muted"><li>Answers are saved automatically; a page refresh will not lose them.</li><li>You can mark questions for review and navigate freely.</li><li>The exam submits automatically when the time ends.</li></ul>
+  <p><button class="btn" id="fs">Start examination</button></p></div>`);
+  $('#fs').onclick = (e) => startExam({ type: 'full', count: +$('#fc').value, durationMin: +$('#fm').value }, e.target);
+};
+
+routes.exam = async (args) => {
+  if (args[0] !== 'run' || !args[1]) return (location.hash = '#/exams');
+  const id = args[1];
+  view('<div class="loading"><span class="spin"></span> Loading exam…</div>');
+  const aref = doc(db, 'examAttempts', id); const as = await getDoc(aref);
+  if (!as.exists()) return view('<div class="empty">Exam not found.</div>');
+  const att = as.data();
+  if (att.status === 'submitted') { location.hash = '#/results/' + id; return; }
+  let local = null; try { local = JSON.parse(localStorage.getItem('az-exam:' + id)); } catch {}
+  let qs = local?.questions;
+  if (!qs || qs.length !== att.qids.length) {
+    const docs = await Promise.all(att.qids.map((q) => getDoc(doc(db, 'publicQuestions', q))));
+    qs = docs.filter((d) => d.exists()).map((d) => ({ id: d.id, ...d.data() }));
+  }
+  const answers = { ...(att.answers || {}), ...(local?.answers || {}) }; let marked = new Set([...(att.marked || []), ...(local?.marked || [])]); let i = 0, submitting = false;
+  const backup = () => { try { localStorage.setItem('az-exam:' + id, JSON.stringify({ questions: qs, endsAt: att.endsAt, startedAt: att.startedAt, answers, marked: [...marked] })); } catch {} };
+  const flush = async () => { backup(); try { await updateDoc(aref, { answers, marked: [...marked], updatedAt: Date.now() }); return true; } catch { return false; } };
+  const flushSoon = debounce(flush, 1200);
+  const onHide = () => { if (document.hidden) flush(); }; document.addEventListener('visibilitychange', onHide);
+  S.cleanup = () => document.removeEventListener('visibilitychange', onHide);
+
+  view(`<div class="card row" style="position:sticky;top:var(--hdr);z-index:5"><b>Question <span id="qn"></span>/${qs.length}</b><span class="f"></span><span class="small muted" id="rem"></span><span class="timer" id="tm">⏱</span><button class="btn bad sm" id="sub">Submit</button></div>
+  <div class="card" id="qc"></div>
+  <div class="row"><button class="btn sec" id="pv">◀ Previous</button><button class="btn sec" id="mk">⚑ Mark for review</button><button class="btn" id="nx">Next ▶</button></div>
+  <div class="card" style="margin-top:14px"><h3>Question navigator</h3><div class="pal" id="pal"></div><p class="small muted">Blue = answered · Orange outline = marked for review</p></div>`);
+  const draw = () => {
+    const q = qs[i]; $('#qn').textContent = i + 1;
+    $('#qc').innerHTML = `<div class="small muted">${esc(q.subject)}${q.unit ? ' · ' + esc(q.unit) : ''}${q.topic ? ' · ' + esc(q.topic) : ''} · Grade ${q.grade} <span class="chip">${q.source === 'past_exam' ? 'Verified past exam question' : q.source === 'ai' ? 'AI-generated practice' : 'Admin-created'}</span></div><div style="font-weight:600;margin:10px 0" id="qt">${md(q.text)}</div>${q.options.map((o, k) => `<button class="opt ${answers[q.id] === k ? 'sel' : ''}" data-k="${k}"><b>${LET[k]}</b><span>${md(o)}</span></button>`).join('')}`;
+    math($('#qc')); $$('#qc .opt').forEach((b) => (b.onclick = () => { answers[q.id] = answers[q.id] === +b.dataset.k ? undefined : +b.dataset.k; if (answers[q.id] === undefined) delete answers[q.id]; backup(); flushSoon(); draw(); }));
+    $('#mk').textContent = marked.has(q.id) ? '⚑ Unmark' : '⚑ Mark for review';
+    $('#pal').innerHTML = qs.map((x, k) => `<button class="${answers[x.id] !== undefined ? 'ans' : ''} ${marked.has(x.id) ? 'mk' : ''} ${k === i ? 'cur' : ''}" data-i="${k}">${k + 1}</button>`).join('');
+    $$('#pal button').forEach((b) => (b.onclick = () => { i = +b.dataset.i; draw(); window.scrollTo(0, 0); }));
+    $('#rem').textContent = `Unanswered: ${qs.length - Object.keys(answers).length}`;
+  };
+  $('#pv').onclick = () => { if (i > 0) { i--; draw(); window.scrollTo(0, 0); } }; $('#nx').onclick = () => { if (i < qs.length - 1) { i++; draw(); window.scrollTo(0, 0); } };
+  $('#mk').onclick = () => { const q = qs[i]; marked.has(q.id) ? marked.delete(q.id) : marked.add(q.id); backup(); flushSoon(); draw(); };
+  async function submit() {
+    if (submitting) return; submitting = true; $('#sub').disabled = true;
+    try { await flush(); await api('/api/exam/submit', { attemptId: id, answers }); try { localStorage.removeItem('az-exam:' + id); } catch {} S.results = null; location.hash = '#/results/' + id; }
+    catch (e) { submitting = false; $('#sub').disabled = false; toast('Submission failed: ' + errMsg(e) + ' — your answers are saved; try again.', 'err'); }
+  }
+  $('#sub').onclick = () => {
+    const un = qs.length - Object.keys(answers).length, mk = marked.size;
+    const m = modal(`<h3>Submit examination?</h3><p>Answered: <b>${qs.length - un}</b> · Unanswered: <b>${un}</b> · Marked for review: <b>${mk}</b></p><p class="muted small">You cannot change your answers after submitting.</p><p class="row"><button class="btn bad" id="yes">Yes, submit</button><button class="btn sec" id="no">Go back</button></p>`);
+    $('#no', m).onclick = m.close; $('#yes', m).onclick = () => { m.close(); submit(); };
+  };
+  setTimer(() => { const left = Math.round((att.endsAt - Date.now()) / 1000); $('#tm').textContent = '⏱ ' + fmtTime(left); $('#tm').classList.toggle('low', left < 300); if (left <= 0 && !submitting) { toast('Time is up — submitting your exam…'); submit(); } }, 1000);
+  draw();
+};
+
+routes.results = async (args) => {
+  const id = args[0]; if (!id) return (location.hash = '#/exams');
+  view('<div class="loading"><span class="spin"></span></div>');
+  const s = await getDoc(doc(db, 'examResults', id));
+  if (!s.exists()) return view('<div class="empty">Result not found yet.<br><a class="btn" href="#/exams">Examination Center</a></div>');
+  const r = s.data(); let filter = 'all';
+  const subj = Object.entries(r.bySubject || {}); const topics = Object.entries(r.byTopic || {}).sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total);
+  view(`<h2>Examination Results</h2><p class="muted small">${fmtDate(r.submittedAt)} · ${esc(r.type)}${r.subject ? ' · ' + esc(r.subject) : ''} · Preparation simulator result (not an official score)</p>
+  <div class="grid"><div class="card stat"><b>${r.percentage}%</b>score (${r.correct}/${r.total})</div><div class="card stat"><b style="color:var(--ok)">${r.correct}</b>correct</div><div class="card stat"><b style="color:var(--bad)">${r.incorrect}</b>incorrect</div><div class="card stat"><b>${r.unanswered}</b>unanswered</div><div class="card stat"><b>${fmtTime(r.timeTakenSec)}</b>time taken</div></div>
+  <div class="card"><h3>By subject</h3>${subj.map(([k, v]) => `<div style="margin:8px 0"><div class="small">${esc(k)} — ${v.correct}/${v.total} (${pct(v.correct, v.total)}%)</div><div class="bar ${pct(v.correct, v.total) < 50 ? 'r' : pct(v.correct, v.total) < 70 ? 'y' : 'g'}"><i style="width:${pct(v.correct, v.total)}%"></i></div></div>`).join('')}</div>
+  <div class="card"><h3>By topic</h3>${topics.map(([k, v]) => `<div class="small" style="display:flex;justify-content:space-between;padding:3px 0"><span>${esc(k)}</span><span class="chip ${pct(v.correct, v.total) < 60 ? 'bad' : 'ok'}">${v.correct}/${v.total}</span></div>`).join('')}${(r.weakTopics || []).length ? `<p><b>Weak topics:</b> ${(r.weakTopics || []).map((t) => `<span class="chip bad">${esc(t)}</span>`).join('')}</p>` : ''}</div>
+  <div class="card"><h3>🧑‍🏫 AI performance analysis</h3><div id="an">${r.analysis ? '' : '<p class="muted small">Get weak subjects, mistakes explained, lessons to review, a 7-day plan and extra practice questions.</p><button class="btn" id="anb">Analyse my result</button>'}</div></div>
+  <div class="row"><a class="btn" href="#/practice">Practise my mistakes</a><a class="btn sec" href="#/exams">More exams</a></div>
+  <h3 style="margin-top:18px">Review every question</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" data-f="all">All</button><button class="btn sm sec" data-f="wrong">Wrong / unanswered</button></div><div id="rv"></div>`);
+  const showAn = (t) => { $('#an').innerHTML = `<div class="ai-out">${md(t)}</div>`; math($('#an')); };
+  if (r.analysis) showAn(r.analysis);
+  if ($('#anb')) $('#anb').onclick = async (e) => { e.target.disabled = true; $('#an').innerHTML = '<span class="spin"></span> Analysing…'; try { const a = await api('/api/exam/analyze', { attemptId: id, lang: S.profile.lang }); showAn(a.text); } catch (er) { $('#an').innerHTML = `<p style="color:var(--bad)">${esc(errMsg(er))}</p><button class="btn" id="anb2">Try again</button>`; $('#anb2').onclick = () => routes.results(args); } };
+  const draw = () => {
+    $('#rv').innerHTML = r.review.map((q, n) => ({ q, n })).filter(({ q }) => filter === 'all' || q.selected !== q.correct).map(({ q, n }) => `<div class="card"><div class="small muted">#${n + 1} · ${esc(q.subject)}${q.topic ? ' · ' + esc(q.topic) : ''} <span class="chip">${q.source === 'past_exam' ? 'Verified past exam question' : q.source === 'ai' ? 'AI-generated practice' : 'Admin-created'}</span>${q.selected === -1 ? '<span class="chip warn">unanswered</span>' : q.selected === q.correct ? '<span class="chip ok">correct</span>' : '<span class="chip bad">wrong</span>'}</div><div style="font-weight:600;margin:8px 0">${md(q.text)}</div>${q.options.map((o, k) => `<div class="opt ${k === q.correct ? 'right' : k === q.selected ? 'wrong' : ''}" style="cursor:default"><b>${LET[k]}</b><span>${md(o)}${k === q.correct ? ' ✔' : k === q.selected ? ' ✖ (your answer)' : ''}</span></div>`).join('')}${q.explanation ? `<div class="small" style="margin-top:8px"><b>Explanation:</b> ${md(q.explanation)}</div>` : ''}${q.sourceRef ? `<div class="small muted">Source: ${esc(q.sourceRef)}</div>` : ''}</div>`).join('') || '<div class="empty">Nothing to show.</div>';
+    math($('#rv'));
+  };
+  $$('[data-f]').forEach((b) => (b.onclick = () => { filter = b.dataset.f; $$('[data-f]').forEach((x) => x.classList.toggle('sec', x !== b)); draw(); }));
+  draw();
+};
+
+/* ================= PROFILE ================= */
+routes.profile = () => {
+  const p = S.profile;
+  view(`<h2>Profile &amp; Settings</h2><div class="card" style="max-width:560px">
+  <label>Full name</label><input id="pn" value="${esc(p.name)}" maxlength="60"><label>Email</label><input value="${esc(p.email)}" disabled>
+  <div class="row"><div class="f"><label>Grade</label><select id="pg"><option value="9">Grade 9</option><option value="10">Grade 10</option></select></div><div class="f"><label>Level</label><select id="ps"><option value="GEN">General (Grade 9–10)</option></select></div></div>
+  <label>Explanation language</label><select id="pl"><option value="en">English (default)</option><option value="am">አማርኛ</option><option value="om">Afaan Oromoo</option></select>
+  <label>Learning mode (saved to your account)</label><select id="pm"><option value="student">Student-controlled — I choose what to study</option><option value="ai">AI-controlled — the AI guides my lessons</option></select>
+  <label>Theme</label><select id="pt"><option value="light">Light</option><option value="dark">Dark</option></select>
+  <p class="row"><button class="btn" id="psv">Save</button><button class="btn sec" id="pnt">🔔 Notifications</button><button class="btn bad" id="plo">Log out</button></p></div>
+  <p class="small muted">AZ SMART TUTOR is a free study aid and exam-preparation simulator. It is not an official government examination service. AI answers can contain mistakes — always check with your textbook and teacher.</p>`);
+  $('#pg').value = p.grade; $('#ps').value = p.stream; $('#pl').value = p.lang; $('#pm').value = p.mode || 'student'; $('#pt').value = p.theme || 'light';
+  $('#psv').onclick = async () => { try { await saveProfile({ name: $('#pn').value.trim() || p.name, grade: +$('#pg').value, stream: $('#ps').value, lang: $('#pl').value, mode: $('#pm').value, theme: $('#pt').value }); applyTheme(); toast('Saved', 'ok'); } catch (e) { toast(errMsg(e), 'err'); } };
+  $('#pnt').onclick = enableNotifications;
+  $('#plo').onclick = async () => { await signOut(auth); location.replace('index.html'); };
+};
+
+/* ================= BOOT ================= */
+function applyTheme() { const t = S.profile?.theme || localStorage.getItem('az-theme') || 'light'; document.documentElement.dataset.theme = t; localStorage.setItem('az-theme', t); }
+document.documentElement.dataset.theme = localStorage.getItem('az-theme') || 'light';
+$('#themeBtn').onclick = async () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; localStorage.setItem('az-theme', t); if (S.profile) saveProfile({ theme: t }).catch(() => {}); };
+$('#menuBtn').onclick = () => { $('#drawer').classList.toggle('open'); $('#shade').classList.toggle('on'); };
+$('#shade').onclick = () => { $('#drawer').classList.remove('open'); $('#shade').classList.remove('on'); };
+window.addEventListener('hashchange', () => S.user && route());
+
+onAuthStateChanged(auth, async (u) => {
+  if (!u) return location.replace('index.html');
+  S.user = u;
+  try { await loadAll(u.uid); } catch (e) { return view(`<div class="card"><h3>Could not load your account</h3><p class="muted">${esc(errMsg(e))}</p><a class="btn" href="index.html">Back to login</a></div>`); }
+  if (S.profile.disabled) { await signOut(auth); return location.replace('index.html'); }
+  applyTheme(); buildDrawer(); startReminderLoop(); route();
+});
+</script>
+</body>
+</html>
